@@ -1,0 +1,22 @@
+select * from votes;
+select * from posts right join votes on posts.id = votes.post_id;
+select posts.*, count(votes.post_id) as votes from posts left join votes on posts.id = votes.post_id group by posts.id;
+select posts.*, count(votes.post_id) as vote_count from posts left join votes on posts.id = votes.post_id where posts.id=11 group by posts.id;
+
+
+select * from posts;
+select * from posts left join users on posts.user_id = users.id;
+select posts.id as post_id, posts.user_id, users.email from posts left join users on posts.user_id = users.id;
+select posts.*, email from posts left join users on posts.user_id = users.id;
+
+select posts.id as posts_id, posts.user_id as post_user_id, users.id as user_id from users right join posts on posts.user_id = users.id;
+select * from posts right join users on posts.user_id = users.id;
+
+select users.id, users.email, count(*) from posts left join users on posts.user_id = users.id group by users.id;
+select users.id, users.email, count(*) from posts right join users on posts.user_id = users.id group by users.id;
+-- count(*) counts null values too so even if the user has no post, i.e. on right join, the posts table columns will have null values for the user and count(*) will count that as 1
+-- so, pass a column from the posts table into count
+select users.id, users.email, count(posts.id) as no_of_posts from posts right join users on posts.user_id = users.id group by users.id;
+
+
+

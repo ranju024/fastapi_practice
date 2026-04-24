@@ -1,0 +1,15 @@
+# env files
+.env
+
+# virtual environment
+virenv/
+
+# python cache
+__pycache__/
+
+# temporary / duplicate files
+*copy*.py
+*example*.py
+
+# optional
+*.pyc
